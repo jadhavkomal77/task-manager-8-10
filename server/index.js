@@ -34,8 +34,12 @@ const app = express()
 app.use(express.json())
 
 // Root Route
-app.get("/", (req, res) => {
-  res.status(200).json({ message: "Task Manager API Running ✅" })
+
+app.use("/api/auth",require("./routes/auth.routes"))
+
+
+app.use("/", (req, res) => {
+  res.status(200).json({ message: `Task Manager API Running in ${process.env.MONGO_URL}` })
 })
 
 // MongoDB Connection
@@ -47,6 +51,5 @@ mongoose.connect(process.env.MONGO_URL)
     console.log("DB Error ❌", err.message)
   })
 
-// IMPORTANT: Do NOT use app.listen() for Vercel
 
 module.exports = app
