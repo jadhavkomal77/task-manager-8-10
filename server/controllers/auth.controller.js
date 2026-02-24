@@ -18,13 +18,23 @@ exports.registeremployee = async (req,res) =>{
         
     }
 }
-exports.sigout = async (req,res) =>{
+exports.signout = async (req,res) =>{
     try {
         res.status(200).json({message:"sigout employee success "})
         
     } catch (error) {
         console.log(error);
         res.status(500).json({message:"unable to sigout  "})
+        
+    }
+}
+exports.sendOtp = async (req,res) =>{
+    try {
+        res.status(200).json({message:"sendOtp success "})
+        
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({message:"unable to sendOtp  "})
         
     }
 }
